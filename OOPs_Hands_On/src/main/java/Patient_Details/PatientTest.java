@@ -13,8 +13,8 @@ public class PatientTest {
 
         Patient patient = new Patient("Adarsh", 75, 177);
 
-        System.out.println("BMI of patient " + patient.getName() + " whose body weight is "+ patient.getWeight() + " " +
-                "and height is " + patient.getHeight() + " = " +  patient.BMI());
+        System.out.println("BMI of patient " + patient.getName() + " whose body weight is "+
+                patient.getWeight() + " " + "and height is " + patient.getHeight() + " = " +  patient.BMI());
 
     }
 }
