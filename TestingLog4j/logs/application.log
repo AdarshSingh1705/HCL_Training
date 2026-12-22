@@ -1,0 +1,5 @@
+2026-12-22 11:49:29 DEBUG com.adarsh.MyApp - This is a DEBUG message
+2026-12-22 11:49:29 INFO  com.adarsh.MyApp - Application started successfully
+2026-12-22 11:49:29 WARN  com.adarsh.MyApp - This is a warning message
+2026-12-22 11:49:29 ERROR com.adarsh.MyApp - Something went wrong
+2026-12-22 11:49:29 FATAL com.adarsh.MyApp - Critical error occurred
