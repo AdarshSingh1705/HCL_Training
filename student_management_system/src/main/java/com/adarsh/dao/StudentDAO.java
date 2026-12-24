@@ -1,4 +1,4 @@
-package com.adarsh;
+package com.adarsh.dao;
 
 public class StudentDAO {
 
