@@ -1,0 +1,3 @@
+2026-12-27T00:37:29,755 INFO  com.adarsh.service.StudentService - Student added Id = 2
+2026-12-27T00:37:52,748 WARN  com.adarsh.controller.MenuController - Rejected operation: Student ID3not found
+2026-12-27T00:38:15,956 INFO  com.adarsh.Main - Student Management System closed

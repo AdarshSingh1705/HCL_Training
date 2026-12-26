@@ -15,17 +15,17 @@ public class MenuController {
 
     private static final Logger log = LogManager.getLogger(MenuController.class);
     private final Scanner scanner = new Scanner(System.in);
-    private final StudentService service;
+    private final StudentService studentService;
 
-    public MenuController(StudentService service){
-        this.service = service;
+    public MenuController(StudentService studentService){
+        this.studentService = studentService;
     }
 
     public void start(){
         while(true){
             System.out.println("\n================== Student Management =============");
             System.out.println("1. Add Student");
-            System.out.println("2. View All Studnets");
+            System.out.println("2. View All Students");
             System.out.println("3. Find student By Id");
             System.out.println("4. Update Student");
             System.out.println("5. Delete Student");
@@ -67,12 +67,12 @@ public class MenuController {
         String name = read("Name: ");
         String email = read("Email: ");
         String course = read("Course: ");
-        int id = service.addStudent(name,email, course);
+        int id = studentService.addStudent(name,email, course);
         System.out.println("Student Added Successfully. ID:" + id);
     }
 
     private void viewAll() throws SQLException{
-        List<Student> students = service.getAllStudents();
+        List<Student> students = studentService.getAllStudent();
 
         if(students.isEmpty()){
             System.out.println("No Student found!");
@@ -83,25 +83,25 @@ public class MenuController {
     }
 
     private void find()throws SQLException{
-        System.out.println(service.getStudent(readId()));
+        System.out.println(studentService.getStudent(readId()));
     }
 
     private void update() throws SQLException{
         int id = readId();
-        Student oldStudent = service.getStudent(id);
+        Student oldStudent = studentService.getStudent(id);
         System.out.println("Existing: " + oldStudent);
         System.out.println("Enter new Values: ");
 
-        service.updateStudent(id, read("Name: "), read("Email: "), read("Course: "));
+        studentService.updateStudent(id, read("Name: "), read("Email: "), read("Course: "));
         System.out.println("Student updated successfully!");
     }
 
     private void delete()throws SQLException{
         int id = readId();
-        System.out.println("Deleting: " + service.getStudent(id));
+        System.out.println("Deleting: " + studentService.getStudent(id));
 
         if(read("Confirm delete (yes/no): ").equalsIgnoreCase("yes")){
-            service.deleteStudent(id);
+            studentService.deleteStudent(id);
             System.out.println("Student Deleted Successfully!");
         }else{
             System.out.println("Deletion cancelled!");

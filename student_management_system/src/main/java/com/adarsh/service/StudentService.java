@@ -17,7 +17,7 @@ public class StudentService {
     private static final Pattern EMAIL = Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
     private final StudentDAO dao;
 
-    private StudentService(StudentDAO dao){
+    public StudentService(StudentDAO dao){
         this.dao = dao;
     }
 
@@ -46,14 +46,14 @@ public class StudentService {
 
         if(!dao.update(student)) throw new StudentNotFoundException(id);
 
-        log.info("Student updated id={}", id);
+        log.info("Student updated id = {}", id);
     }
 
     public void deleteStudent(int id) throws SQLException{
         requirePositiveId(id);
 
         if(!dao.delete(id)) throw new StudentNotFoundException(id);
-        log.info("Student deleted id={}", id);
+        log.info("Student deleted id = {}", id);
     }
 
     private Student validated(int id, String name, String email, String course){
